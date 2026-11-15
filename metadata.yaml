@@ -1,6 +1,8 @@
 homepage: "https://analyticstrend.com"
 documentation: "https://analyticstrend.com/docs/guide/install-gtm"
 versions:
+  - sha: 3b94faa1c4e99ba995a7a554528ceca4537b697f
+    changeNotes: Fixes Count page views, which Tag Manager stopped with a permission error.
   - sha: 8ac384c161ceaf660b922ec48efc62e106ec6afa
     changeNotes: Loads @analyticstrend/web 0.9.0, whose client is window.analyticsTrend.
   - sha: b717124c058d64f34865f604d20a7c6815e5d421
