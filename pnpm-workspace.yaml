@@ -1,0 +1,6 @@
+# Dependencies are written as exact versions: `pnpm add` saves 1.2.3, never ^1.2.3.
+saveExact: true
+
+# A release is not installed until it has been public for 6 days (8640
+# minutes), so a compromised or broken release is usually caught first.
+minimumReleaseAge: 8640
