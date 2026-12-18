@@ -27,7 +27,7 @@ Then:
 
 ## Consent
 
-AnalyticsTrend sets no cookies and keeps no personal data. Whether your site needs consent before it runs depends on your site and the law where you and your visitors are. If you use Tag Manager's consent settings, add a check under the tag's **Advanced Settings** → **Consent Settings**.
+AnalyticsTrend sets no cookies and keeps no personal data. By default it stores nothing in visitors' browsers either; tick **Storage** (with Storage on in your project's settings) to keep a random ID there, which in the EU and the UK usually needs the visitor's consent first. When to turn it on: https://analyticstrend.com/docs/guide/storage. Whether your site needs consent before it runs depends on your site and the law where you and your visitors are. If you use Tag Manager's consent settings, add a check under the tag's **Advanced Settings** → **Consent Settings**.
 
 ## Tests
 
