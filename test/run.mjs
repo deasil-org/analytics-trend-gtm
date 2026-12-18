@@ -9,7 +9,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 
 const ROOT = path.join(import.meta.dirname, "..");
-const SCRIPT_URL = "https://cdn.jsdelivr.net/npm/@analyticstrend/web@0.9.0/dist/script.js";
+const SCRIPT_URL = "https://cdn.jsdelivr.net/npm/@analyticstrend/web@0.10.0/dist/script.js";
 
 export function sections(text) {
     const out = {};
@@ -197,6 +197,7 @@ check("the fields are the plan's, and the key field checks the key", () => {
         "writeKey",
         "outboundLinks",
         "fileDownloads",
+        "storage",
         "eventName",
         "eventProperties",
     ]) {
@@ -243,6 +244,7 @@ check("has the plan's scenarios", () => {
     for (const name of [
         "page views set the config and inject the pinned script",
         "link options reach the config as strings",
+        "storage reaches the config as on only when ticked",
         "an event is queued with its properties",
         "a malformed key fails the tag without injecting",
     ]) {

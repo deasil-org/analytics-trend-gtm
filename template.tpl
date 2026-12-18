@@ -107,6 +107,20 @@ ___TEMPLATE_PARAMETERS___
     ]
   },
   {
+    "type": "CHECKBOX",
+    "name": "storage",
+    "checkboxText": "Storage: keep a random ID in visitors' browsers",
+    "simpleValueType": true,
+    "help": "Off, nothing is stored on visitors' devices and a visitor is recognised for one day, so retention leaves them out. On, a random ID stays in each visitor's browser; in the EU and the UK that usually needs their consent first. Tick it only when Storage is on in your project's settings: https://analyticstrend.com/docs/guide/storage",
+    "enablingConditions": [
+      {
+        "paramName": "action",
+        "paramValue": "pageViews",
+        "type": "EQUALS"
+      }
+    ]
+  },
+  {
     "type": "TEXT",
     "name": "eventName",
     "displayName": "Event name",
@@ -167,7 +181,7 @@ const makeString = require('makeString');
 const makeTableMap = require('makeTableMap');
 const logToConsole = require('logToConsole');
 
-const SCRIPT_URL = 'https://cdn.jsdelivr.net/npm/@analyticstrend/web@0.9.0/dist/script.js';
+const SCRIPT_URL = 'https://cdn.jsdelivr.net/npm/@analyticstrend/web@0.10.0/dist/script.js';
 const HEX = '0123456789abcdef';
 const SPACE = ' \t\n\r';
 
@@ -219,6 +233,8 @@ function countPageViews() {
   const config = { writeKey: key };
   if (data.outboundLinks) config.outboundLinks = 'true';
   if (data.fileDownloads) config.fileDownloads = 'true';
+  // Only then does the script keep an ID in the visitor's browser.
+  if (data.storage) config.storage = 'on';
   setInWindow('analyticsTrendConfig', config, true);
   injectScript(SCRIPT_URL, data.gtmOnSuccess, data.gtmOnFailure, SCRIPT_URL);
 }
@@ -244,7 +260,7 @@ ___WEB_PERMISSIONS___
             "listItem": [
               {
                 "type": 1,
-                "string": "https://cdn.jsdelivr.net/npm/@analyticstrend/web@0.9.0/dist/script.js"
+                "string": "https://cdn.jsdelivr.net/npm/@analyticstrend/web@0.10.0/dist/script.js"
               }
             ]
           }
@@ -371,7 +387,7 @@ scenarios:
     });
     runCode({action: 'pageViews', writeKey: ' wk_0123456789abcdef0123456789abcdef ', outboundLinks: false, fileDownloads: false});
     assertApi('setInWindow').wasCalledWith('analyticsTrendConfig', {writeKey: 'wk_0123456789abcdef0123456789abcdef'}, true);
-    assertThat(injected).isEqualTo('https://cdn.jsdelivr.net/npm/@analyticstrend/web@0.9.0/dist/script.js');
+    assertThat(injected).isEqualTo('https://cdn.jsdelivr.net/npm/@analyticstrend/web@0.10.0/dist/script.js');
     assertApi('gtmOnSuccess').wasCalled();
 - name: link options reach the config as strings
   code: |-
@@ -380,6 +396,15 @@ scenarios:
     });
     runCode({action: 'pageViews', writeKey: 'wk_0123456789abcdef0123456789abcdef', outboundLinks: true, fileDownloads: true});
     assertApi('setInWindow').wasCalledWith('analyticsTrendConfig', {writeKey: 'wk_0123456789abcdef0123456789abcdef', outboundLinks: 'true', fileDownloads: 'true'}, true);
+- name: storage reaches the config as on only when ticked
+  code: |-
+    mock('injectScript', function(url, onSuccess) {
+      onSuccess();
+    });
+    runCode({action: 'pageViews', writeKey: 'wk_0123456789abcdef0123456789abcdef', storage: true});
+    assertApi('setInWindow').wasCalledWith('analyticsTrendConfig', {writeKey: 'wk_0123456789abcdef0123456789abcdef', storage: 'on'}, true);
+    runCode({action: 'pageViews', writeKey: 'wk_0123456789abcdef0123456789abcdef', storage: false});
+    assertApi('setInWindow').wasCalledWith('analyticsTrendConfig', {writeKey: 'wk_0123456789abcdef0123456789abcdef'}, true);
 - name: a script that fails to load fails the tag
   code: |-
     mock('injectScript', function(url, onSuccess, onFailure) {
