@@ -1,6 +1,6 @@
 # AnalyticsTrend for Google Tag Manager
 
-A Google Tag Manager tag template for [AnalyticsTrend](https://analyticstrend.com): product analytics with no cookies and no personal data.
+A Google Tag Manager tag template for [AnalyticsTrend](https://analyticstrend.com): privacy-first product analytics with no cookies and no personal data.
 
 Full guide: <https://analyticstrend.com/docs/guide/install-gtm>
 
