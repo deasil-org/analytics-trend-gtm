@@ -37,6 +37,8 @@ The template's tests run in Tag Manager's template editor, under **Tests** → *
 node test/run.mjs
 ```
 
+Pushing runs every check first, through a hook that `pnpm install` turns on: a push with a failing test stops, and names it. `node scripts/pre-push.mjs --now` runs them without pushing.
+
 ## Licence
 
 Apache License 2.0. Copyright 2026 Deasil. See [LICENSE](LICENSE).
