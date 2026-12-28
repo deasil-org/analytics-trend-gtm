@@ -30,6 +30,15 @@ function stop(message) {
     process.exit(1);
 }
 
+// Git connects before it calls the hook, and GitHub closes a connection that is
+// silent for the minutes the checks take. The setting is this clone's own, and
+// is there from the next push on.
+const ssh = git("config", "--default", "ssh", "--get", "core.sshCommand");
+if (/(^|[\\/])ssh(\.exe)?"?(\s|$)/.test(ssh) && !/ServerAliveInterval/i.test(ssh)) {
+    git("config", "core.sshCommand", `${ssh} -o ServerAliveInterval=30`);
+    console.error("pre-push: from the next push on, SSH stays connected while the checks run.");
+}
+
 const now = process.argv.includes("--now");
 const here = git("rev-parse", "HEAD^{tree}");
 const memory = join(resolve(git("rev-parse", "--git-common-dir")), "pre-push-passed");
